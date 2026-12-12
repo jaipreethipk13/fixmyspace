@@ -1,0 +1,24 @@
+# AWS Amplify Hosting — frontend only (monorepo).
+# Commands run from appRoot (frontend/). Do not put secrets here.
+# Set VITE_API_URL in the Amplify console (Hosting → Environment variables).
+# Also set AMPLIFY_MONOREPO_APP_ROOT=frontend if the console does not set it.
+version: 1
+applications:
+  - appRoot: frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - nvm install 22
+            - nvm use 22
+            - npm ci
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - node_modules/**/*
